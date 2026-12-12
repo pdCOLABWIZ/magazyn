@@ -34,12 +34,12 @@ def wstrzyknij_style_rwd() -> None:
             max-width: 100% !important;
             width: 100% !important;
             padding-top: 4.25rem !important;
-            padding-bottom: 1.5rem;
+            padding-bottom: 1.8rem;
             padding-left: 1.75rem;
             padding-right: 1.75rem;
         }
 
-        /* Nagłówki sekcji w głębokiej czerni z niebieską linią akcentową */
+        /* Nagłówki sekcji w głębokiej czerni */
         h2, h3 {
             color: var(--kolor-czarny) !important;
             letter-spacing: -0.01em;
@@ -82,7 +82,7 @@ def wstrzyknij_style_rwd() -> None:
             color: #E2E8F0;
         }
 
-        /* Siatka atutów firmy (4 białe karty na PC, naprzemienny akcent niebieski i zielony) */
+        /* Siatka atutów firmy (4 białe karty na PC) */
         .atuty-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -116,7 +116,82 @@ def wstrzyknij_style_rwd() -> None:
             color: #374151;
         }
 
-        /* Formularz w czystej białej karcie z subtelnym obramowaniem */
+        /* Sekcja kontaktowa i rejestrowa: 6 kafelków (3x2 na PC) */
+        .kontakt-naglowek {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .kontakt-tytul {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--kolor-czarny);
+            margin: 0;
+        }
+        .kontakt-znacznik {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--kolor-bialy);
+            background-color: var(--kolor-czarny);
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            border-left: 3px solid var(--kolor-zielony);
+        }
+        .kontakt-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+        .kontakt-karta {
+            background-color: var(--kolor-bialy);
+            border: 1px solid var(--kolor-obramowanie);
+            border-left: 4px solid var(--kolor-niebieski);
+            border-radius: 12px;
+            padding: 0.95rem 1.05rem;
+            box-shadow: 0 2px 8px rgba(11, 15, 23, 0.04);
+            overflow-wrap: anywhere;
+        }
+        .kontakt-karta.akcent-zielony {
+            border-left-color: var(--kolor-zielony);
+        }
+        .kontakt-karta-naglowek {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--kolor-czarny);
+            margin-bottom: 0.45rem;
+        }
+        .kontakt-linia {
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: #374151;
+            margin: 0.12rem 0;
+        }
+        .kontakt-linia strong {
+            color: var(--kolor-czarny);
+        }
+        .kontakt-kod {
+            display: inline-block;
+            background-color: #EFF6FF;
+            color: var(--kolor-niebieski-ciemny);
+            font-family: monospace;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.08rem 0.4rem;
+            border-radius: 5px;
+        }
+        .kontakt-karta.akcent-zielony .kontakt-kod {
+            background-color: var(--kolor-zielony-jasny);
+            color: #14532D;
+        }
+
+        /* Formularz w czystej białej karcie */
         div[data-testid="stForm"] {
             background-color: var(--kolor-bialy);
             border: 1px solid var(--kolor-obramowanie);
@@ -167,6 +242,9 @@ def wstrzyknij_style_rwd() -> None:
             .atuty-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+            .kontakt-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         /* Smartfony w pionie (format 9:16) */
@@ -201,6 +279,14 @@ def wstrzyknij_style_rwd() -> None:
             .atut-opis {
                 font-size: 0.75rem;
             }
+            /* Na wąskim ekranie 9:16 kafelki kontaktowe w 1 kolumnie zapewniają czytelność e-maili i numerów */
+            .kontakt-grid {
+                grid-template-columns: 1fr;
+                gap: 0.65rem;
+            }
+            .kontakt-karta {
+                padding: 0.85rem 0.9rem;
+            }
             /* Zapobiega automatycznemu przybliżaniu ekranu przy wpisywaniu na telefonie */
             input, textarea, select {
                 font-size: 16px !important;
@@ -227,7 +313,6 @@ def pokaz_sekcje_o_centrum() -> None:
                 Łączymy automatyzację kompletacji z bezpiecznym pakowaniem wrażliwej elektroniki.
             </p>
         </div>
-
         <div class="atuty-grid">
             <div class="atut-karta">
                 <div class="atut-ikona">⚡</div>
@@ -263,6 +348,57 @@ def pokaz_sekcje_o_centrum() -> None:
             * **Wsparcie 7 dni w tygodniu:** zespół dyspozytorów monitoruje terminowość dostaw do sklepów stacjonarnych i kurierów.
             """
         )
+
+
+def pokaz_sekcje_kontaktowa() -> None:
+    """Wyświetla 6 dodatkowych kafelków z danymi kontaktowymi, rejestrowymi i operacyjnymi."""
+    st.markdown(
+        """
+        <div class="kontakt-naglowek">
+            <h3 class="kontakt-tytul">Kontakt i dane Centrum Logistycznego</h3>
+            <span class="kontakt-znacznik">Strefa logistyczna A1 / A2 • Dane przykładowe</span>
+        </div>
+        <div class="kontakt-grid">
+            <div class="kontakt-karta">
+                <div class="kontakt-karta-naglowek"><span>📍</span><span>Adres Centrum Logistycznego</span></div>
+                <p class="kontakt-linia"><strong>ul. Logistyczna 18, Hala B2</strong></p>
+                <p class="kontakt-linia">95-010 Stryków, woj. łódzkie</p>
+                <p class="kontakt-linia">Wjazd dla dostaw: <strong>Brama Północna (doki 1–16)</strong></p>
+            </div>
+            <div class="kontakt-karta akcent-zielony">
+                <div class="kontakt-karta-naglowek"><span>🧾</span><span>NIP i REGON</span></div>
+                <p class="kontakt-linia">NIP: <span class="kontakt-kod">725-218-49-30</span></p>
+                <p class="kontakt-linia">REGON: <span class="kontakt-kod">384910527</span></p>
+                <p class="kontakt-linia">VAT UE: <span class="kontakt-kod">PL7252184930</span></p>
+            </div>
+            <div class="kontakt-karta">
+                <div class="kontakt-karta-naglowek"><span>🏢</span><span>Dane rejestrowe spółki</span></div>
+                <p class="kontakt-linia"><strong>Elektromarket Logistyka Sp. z o.o.</strong></p>
+                <p class="kontakt-linia">KRS: <span class="kontakt-kod">0000819462</span></p>
+                <p class="kontakt-linia">BDO: <span class="kontakt-kod">000512849</span> • Kapitał: 2 500 000 zł</p>
+            </div>
+            <div class="kontakt-karta akcent-zielony">
+                <div class="kontakt-karta-naglowek"><span>📞</span><span>Telefony i dyspozytornia</span></div>
+                <p class="kontakt-linia">Biuro magazynu: <strong>+48 42 710 48 20</strong></p>
+                <p class="kontakt-linia">Dyspozytornia ramp: <strong>+48 602 419 830</strong></p>
+                <p class="kontakt-linia">Zgłoszenia reklamacyjne: <strong>+48 42 710 48 25</strong></p>
+            </div>
+            <div class="kontakt-karta">
+                <div class="kontakt-karta-naglowek"><span>✉️</span><span>Kontakt elektroniczny</span></div>
+                <p class="kontakt-linia">Ogólny: <strong>kontakt@elektromarket-hub.pl</strong></p>
+                <p class="kontakt-linia">Awizacje dostaw: <strong>awizacje@elektromarket-hub.pl</strong></p>
+                <p class="kontakt-linia">Faktury: <strong>faktury@elektromarket-hub.pl</strong></p>
+            </div>
+            <div class="kontakt-karta akcent-zielony">
+                <div class="kontakt-karta-naglowek"><span>🕒</span><span>Godziny pracy i okna dostaw</span></div>
+                <p class="kontakt-linia">Poniedziałek – Piątek: <strong>06:00 – 22:00</strong></p>
+                <p class="kontakt-linia">Sobota: <strong>07:00 – 15:00</strong></p>
+                <p class="kontakt-linia">Rozładunek TIR po awizacji: <strong>całodobowo (24/7)</strong></p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def svg_na_obraz(
@@ -437,3 +573,6 @@ with kol_podglad:
                 caption="Opakowanie",
                 use_container_width=True,
             )
+
+st.divider()
+pokaz_sekcje_kontaktowa()
