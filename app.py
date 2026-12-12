@@ -5,10 +5,29 @@ from magazyn import filtruj_towary, generuj_towary, przyjecie, wydanie
 
 
 def wstrzyknij_style_rwd() -> None:
-    """Style CSS: pełny ekran na PC oraz układ pionowy 9:16 na smartfonach."""
+    """Style CSS: paleta biało-czarno-niebiesko-zielona, pełny ekran PC i format 9:16 na smartfonach."""
     st.markdown(
         """
         <style>
+        /* Zmienne kolorystyczne: biel, czerń, niebieski, zielony */
+        :root {
+            --kolor-bialy: #FFFFFF;
+            --kolor-tlo: #F8FAFC;
+            --kolor-czarny: #0B0F17;
+            --kolor-tekst: #111827;
+            --kolor-niebieski: #1D4ED8;
+            --kolor-niebieski-ciemny: #1E3A8A;
+            --kolor-zielony: #16A34A;
+            --kolor-zielony-jasny: #DCFCE7;
+            --kolor-obramowanie: #E2E8F0;
+        }
+
+        /* Główne tło aplikacji */
+        .stApp {
+            background-color: var(--kolor-tlo);
+            color: var(--kolor-tekst);
+        }
+
         /* Pełna szerokość ekranu na PC + odstęp od górnego paska Streamlit (Share / Fork / GitHub) */
         .block-container,
         .stMainBlockContainer {
@@ -20,33 +39,41 @@ def wstrzyknij_style_rwd() -> None:
             padding-right: 1.75rem;
         }
 
-        /* Kompaktowy baner powitalny na całą szerokość ekranu */
+        /* Nagłówki sekcji w głębokiej czerni z niebieską linią akcentową */
+        h2, h3 {
+            color: var(--kolor-czarny) !important;
+            letter-spacing: -0.01em;
+        }
+
+        /* Baner powitalny: czerń przechodząca w głęboki niebieski + zielony akcent statusu */
         .hero-box {
-            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0284C7 100%);
-            color: #F8FAFC;
-            padding: 1.25rem 1.6rem;
+            background: linear-gradient(125deg, #0B0F17 0%, #0F172A 48%, #1D4ED8 100%);
+            color: var(--kolor-bialy);
+            padding: 1.3rem 1.7rem;
             border-radius: 14px;
+            border-bottom: 4px solid var(--kolor-zielony);
             margin-top: 0.25rem;
-            margin-bottom: 0.9rem;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+            margin-bottom: 0.95rem;
+            box-shadow: 0 10px 26px rgba(11, 15, 23, 0.16);
         }
         .hero-badge {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.16);
-            color: #E0F2FE;
-            padding: 0.22rem 0.65rem;
+            background: rgba(22, 163, 74, 0.18);
+            color: #86EFAC;
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            padding: 0.22rem 0.7rem;
             border-radius: 999px;
             font-size: 0.76rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
-            margin-bottom: 0.45rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.5rem;
         }
         .hero-title {
             margin: 0 0 0.35rem 0;
-            font-size: 1.7rem;
+            font-size: 1.75rem;
             line-height: 1.2;
             font-weight: 700;
-            color: #FFFFFF;
+            color: var(--kolor-bialy);
         }
         .hero-desc {
             margin: 0;
@@ -55,41 +82,83 @@ def wstrzyknij_style_rwd() -> None:
             color: #E2E8F0;
         }
 
-        /* Siatka atutów firmy (4 kolumny na całą szerokość PC) */
+        /* Siatka atutów firmy (4 białe karty na PC, naprzemienny akcent niebieski i zielony) */
         .atuty-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 0.85rem;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.9rem;
         }
         .atut-karta {
-            background-color: var(--secondary-background-color);
-            border: 1px solid rgba(148, 163, 184, 0.28);
+            background-color: var(--kolor-bialy);
+            border: 1px solid var(--kolor-obramowanie);
+            border-top: 3px solid var(--kolor-niebieski);
             border-radius: 12px;
-            padding: 0.85rem 1rem;
+            padding: 0.9rem 1rem;
+            box-shadow: 0 2px 8px rgba(11, 15, 23, 0.04);
+        }
+        .atut-karta.akcent-zielony {
+            border-top-color: var(--kolor-zielony);
         }
         .atut-ikona {
             font-size: 1.25rem;
             margin-bottom: 0.25rem;
         }
         .atut-wartosc {
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             font-weight: 700;
-            color: var(--text-color);
+            color: var(--kolor-czarny);
             margin-bottom: 0.15rem;
         }
         .atut-opis {
             font-size: 0.82rem;
             line-height: 1.35;
-            color: var(--text-color);
-            opacity: 0.82;
+            color: #374151;
         }
 
-        /* Przyciski o pełnej szerokości kontenera */
+        /* Formularz w czystej białej karcie z subtelnym obramowaniem */
+        div[data-testid="stForm"] {
+            background-color: var(--kolor-bialy);
+            border: 1px solid var(--kolor-obramowanie);
+            border-radius: 12px;
+            padding: 1.15rem 1.2rem;
+            box-shadow: 0 2px 8px rgba(11, 15, 23, 0.04);
+        }
+
+        /* Przycisk zatwierdzania: niebieski z białym tekstem, po najechaniu czerń */
         div[data-testid="stFormSubmitButton"] > button {
             width: 100%;
             min-height: 46px;
             font-weight: 600;
+            border-radius: 10px;
+            background-color: var(--kolor-niebieski);
+            color: var(--kolor-bialy);
+            border: 1px solid var(--kolor-niebieski);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        div[data-testid="stFormSubmitButton"] > button:hover {
+            background-color: var(--kolor-czarny);
+            border-color: var(--kolor-czarny);
+            color: var(--kolor-bialy);
+        }
+
+        /* Metryka aktualnego stanu: biała karta z zielonym paskiem po lewej */
+        div[data-testid="stMetric"] {
+            background-color: var(--kolor-bialy);
+            border: 1px solid var(--kolor-obramowanie);
+            border-left: 4px solid var(--kolor-zielony);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+        }
+        div[data-testid="stMetricValue"] {
+            color: var(--kolor-czarny);
+            font-weight: 700;
+        }
+
+        /* Rozwijany panel informacyjny */
+        div[data-testid="stExpander"] {
+            background-color: var(--kolor-bialy);
+            border: 1px solid var(--kolor-obramowanie);
             border-radius: 10px;
         }
 
@@ -151,7 +220,7 @@ def pokaz_sekcje_o_centrum() -> None:
     st.markdown(
         """
         <div class="hero-box">
-            <div class="hero-badge">ISO 9001 • HUB DYSTRYBUCYJNY RTV / AGD</div>
+            <div class="hero-badge">● ISO 9001 • HUB DYSTRYBUCYJNY RTV / AGD</div>
             <div class="hero-title">Centrum Logistyczne Elektromarketu</div>
             <p class="hero-desc">
                 Nowoczesny magazyn wysokiego składowania obsługujący sprzedaż internetową i sieć salonów.
@@ -165,12 +234,12 @@ def pokaz_sekcje_o_centrum() -> None:
                 <div class="atut-wartosc">Wysyłka w 24h</div>
                 <div class="atut-opis">Zamówienia złożone do 16:00 wyjeżdżają tego samego dnia.</div>
             </div>
-            <div class="atut-karta">
+            <div class="atut-karta akcent-zielony">
                 <div class="atut-ikona">✅</div>
                 <div class="atut-wartosc">99,8% zgodności</div>
                 <div class="atut-opis">Podwójna weryfikacja kodów EAN i numerów seryjnych przed wydaniem.</div>
             </div>
-            <div class="atut-karta">
+            <div class="atut-karta akcent-zielony">
                 <div class="atut-ikona">🌱</div>
                 <div class="atut-wartosc">100% zielonej energii</div>
                 <div class="atut-opis">Hala zasilana fotowoltaiką oraz kartony pochodzące z recyklingu.</div>
@@ -196,53 +265,61 @@ def pokaz_sekcje_o_centrum() -> None:
         )
 
 
-def svg_na_obraz(tytul: str, podtytul: str, ikona: str, kolor_tla: str) -> str:
-    """Tworzy prosty obrazek podglądowy (SVG) jako data URI obsługiwany przez st.image."""
+def svg_na_obraz(
+    tytul: str,
+    podtytul: str,
+    ikona: str,
+    kolor_tla: str,
+    kolor_akcentu: str,
+) -> str:
+    """Tworzy obrazek podglądowy (SVG) spójny z paletą biało-czarno-niebiesko-zieloną."""
     bezpieczny_tytul = html.escape(tytul)
     bezpieczny_podtytul = html.escape(podtytul)
     svg = f"""
     <svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240">
         <rect width="420" height="240" rx="16" fill="{kolor_tla}" />
-        <rect x="14" y="14" width="392" height="212" rx="12" fill="none" stroke="#CBD5E1" stroke-width="2" />
-        <text x="210" y="105" font-size="64" text-anchor="middle">{ikona}</text>
-        <text x="210" y="160" font-family="Arial, sans-serif" font-size="18" font-weight="bold"
-              fill="#0F172A" text-anchor="middle">{bezpieczny_tytul}</text>
-        <text x="210" y="188" font-family="Arial, sans-serif" font-size="13"
-              fill="#475569" text-anchor="middle">{bezpieczny_podtytul}</text>
+        <rect x="12" y="12" width="396" height="216" rx="12" fill="none" stroke="{kolor_akcentu}" stroke-width="2.5" />
+        <rect x="12" y="12" width="396" height="8" rx="4" fill="{kolor_akcentu}" />
+        <text x="210" y="108" font-size="62" text-anchor="middle">{ikona}</text>
+        <text x="210" y="162" font-family="Arial, sans-serif" font-size="18" font-weight="bold"
+              fill="#0B0F17" text-anchor="middle">{bezpieczny_tytul}</text>
+        <text x="210" y="190" font-family="Arial, sans-serif" font-size="13"
+              fill="#374151" text-anchor="middle">{bezpieczny_podtytul}</text>
     </svg>
     """.strip()
     zakodowany = base64.b64encode(svg.encode("utf-8")).decode("utf-8")
     return f"data:image/svg+xml;base64,{zakodowany}"
 
 
+# Podglądy dopasowane kolorystycznie: produkty w akcencie niebieskim, opakowania w zielonym
 PODGLADY = {
     "Smartfon Samsung Galaxy S25": {
-        "produkt": svg_na_obraz("Smartfon Galaxy S25", "Podgląd produktu", "📱", "#EFF6FF"),
-        "opakowanie": svg_na_obraz("Pudełko detaliczne", "Karton plombowany • 0,4 kg", "📦", "#FEF3C7"),
+        "produkt": svg_na_obraz("Smartfon Galaxy S25", "Podgląd produktu", "📱", "#FFFFFF", "#1D4ED8"),
+        "opakowanie": svg_na_obraz("Pudełko detaliczne", "Karton plombowany • 0,4 kg", "📦", "#F0FDF4", "#16A34A"),
     },
     "Laptop Lenovo ThinkPad 14": {
-        "produkt": svg_na_obraz("Laptop ThinkPad 14", "Podgląd produktu", "💻", "#EFF6FF"),
-        "opakowanie": svg_na_obraz("Karton transportowy", "Wkładka piankowa • 2,3 kg", "📦", "#FEF3C7"),
+        "produkt": svg_na_obraz("Laptop ThinkPad 14", "Podgląd produktu", "💻", "#FFFFFF", "#1D4ED8"),
+        "opakowanie": svg_na_obraz("Karton transportowy", "Wkładka piankowa • 2,3 kg", "📦", "#F0FDF4", "#16A34A"),
     },
     "Telewizor LG OLED 55 cali": {
-        "produkt": svg_na_obraz("Telewizor LG OLED 55\"", "Podgląd produktu", "📺", "#EFF6FF"),
-        "opakowanie": svg_na_obraz("Opakowanie pionowe", "Ostrożnie szkło • 19 kg", "📦", "#FEE2E2"),
+        "produkt": svg_na_obraz("Telewizor LG OLED 55\"", "Podgląd produktu", "📺", "#FFFFFF", "#1D4ED8"),
+        "opakowanie": svg_na_obraz("Opakowanie pionowe", "Ostrożnie szkło • 19 kg", "📦", "#F0FDF4", "#16A34A"),
     },
     "Słuchawki Sony WH-1000XM5": {
-        "produkt": svg_na_obraz("Sony WH-1000XM5", "Podgląd produktu", "🎧", "#EFF6FF"),
-        "opakowanie": svg_na_obraz("Etui + kartonik", "Opakowanie zbiorcze • 0,6 kg", "📦", "#FEF3C7"),
+        "produkt": svg_na_obraz("Sony WH-1000XM5", "Podgląd produktu", "🎧", "#FFFFFF", "#1D4ED8"),
+        "opakowanie": svg_na_obraz("Etui + kartonik", "Opakowanie zbiorcze • 0,6 kg", "📦", "#F0FDF4", "#16A34A"),
     },
     "Pralka Bosch Serie 6": {
-        "produkt": svg_na_obraz("Pralka Bosch Serie 6", "Podgląd produktu", "🧺", "#EFF6FF"),
-        "opakowanie": svg_na_obraz("Folia + styropian + paleta", "Transport na palecie • 72 kg", "📦", "#DCFCE7"),
+        "produkt": svg_na_obraz("Pralka Bosch Serie 6", "Podgląd produktu", "🧺", "#FFFFFF", "#1D4ED8"),
+        "opakowanie": svg_na_obraz("Folia + styropian + paleta", "Transport na palecie • 72 kg", "📦", "#F0FDF4", "#16A34A"),
     },
     "Ekspres do kawy DeLonghi": {
-        "produkt": svg_na_obraz("Ekspres DeLonghi", "Podgląd produktu", "☕", "#EFF6FF"),
-        "opakowanie": svg_na_obraz("Karton z wypełnieniem", "Góra/dół oznaczone • 10 kg", "📦", "#FEF3C7"),
+        "produkt": svg_na_obraz("Ekspres DeLonghi", "Podgląd produktu", "☕", "#FFFFFF", "#1D4ED8"),
+        "opakowanie": svg_na_obraz("Karton z wypełnieniem", "Góra/dół oznaczone • 10 kg", "📦", "#F0FDF4", "#16A34A"),
     },
     "Monitor Dell 27 cali 4K": {
-        "produkt": svg_na_obraz("Monitor Dell 27\" 4K", "Podgląd produktu", "🖥️", "#EFF6FF"),
-        "opakowanie": svg_na_obraz("Karton płaski", "Ostrożnie matryca • 7,5 kg", "📦", "#FEE2E2"),
+        "produkt": svg_na_obraz("Monitor Dell 27\" 4K", "Podgląd produktu", "🖥️", "#FFFFFF", "#1D4ED8"),
+        "opakowanie": svg_na_obraz("Karton płaski", "Ostrożnie matryca • 7,5 kg", "📦", "#F0FDF4", "#16A34A"),
     },
 }
 
@@ -252,8 +329,8 @@ def pobierz_podglad(nazwa_towaru: str) -> dict[str, str]:
     if nazwa_towaru in PODGLADY:
         return PODGLADY[nazwa_towaru]
     return {
-        "produkt": svg_na_obraz(nazwa_towaru[:28], "Nowy produkt w magazynie", "🔌", "#F1F5F9"),
-        "opakowanie": svg_na_obraz("Opakowanie standardowe", "Brak zdjęcia katalogowego", "📦", "#FEF3C7"),
+        "produkt": svg_na_obraz(nazwa_towaru[:28], "Nowy produkt w magazynie", "🔌", "#FFFFFF", "#1D4ED8"),
+        "opakowanie": svg_na_obraz("Opakowanie standardowe", "Brak zdjęcia katalogowego", "📦", "#F0FDF4", "#16A34A"),
     }
 
 
@@ -324,8 +401,9 @@ with kol_wykres:
             x="nazwa",
             y="liczba",
             horizontal=True,
-            x_label="Liczba sztuk",
-            y_label="Towar",
+            color="#1D4ED8",
+            x_label="Towar",
+            y_label="Liczba sztuk",
             height=360,
         )
 
