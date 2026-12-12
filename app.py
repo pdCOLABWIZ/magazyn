@@ -9,12 +9,12 @@ def wstrzyknij_style_rwd() -> None:
     st.markdown(
         """
         <style>
-        /* Pełna szerokość ekranu na PC (obsługa różnych wersji Streamlit) */
+        /* Pełna szerokość ekranu na PC + odstęp od górnego paska Streamlit (Share / Fork / GitHub) */
         .block-container,
         .stMainBlockContainer {
             max-width: 100% !important;
             width: 100% !important;
-            padding-top: 1.1rem;
+            padding-top: 4.25rem !important;
             padding-bottom: 1.5rem;
             padding-left: 1.75rem;
             padding-right: 1.75rem;
@@ -26,6 +26,7 @@ def wstrzyknij_style_rwd() -> None:
             color: #F8FAFC;
             padding: 1.25rem 1.6rem;
             border-radius: 14px;
+            margin-top: 0.25rem;
             margin-bottom: 0.9rem;
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
         }
@@ -103,7 +104,7 @@ def wstrzyknij_style_rwd() -> None:
         @media (max-width: 640px), (max-aspect-ratio: 10/16) {
             .block-container,
             .stMainBlockContainer {
-                padding-top: 0.85rem;
+                padding-top: 4rem !important;
                 padding-left: 0.8rem;
                 padding-right: 0.8rem;
                 padding-bottom: 1.8rem;
