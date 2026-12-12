@@ -5,82 +5,86 @@ from magazyn import filtruj_towary, generuj_towary, przyjecie, wydanie
 
 
 def wstrzyknij_style_rwd() -> None:
-    """Dodaje responsywne style CSS dla ekranów PC oraz smartfonów w proporcjach 9:16."""
+    """Style CSS: pełny ekran na PC oraz układ pionowy 9:16 na smartfonach."""
     st.markdown(
         """
         <style>
-        /* Kontener główny: szeroki i czytelny na PC */
-        .block-container {
-            max-width: 1140px;
-            padding-top: 1.8rem;
-            padding-bottom: 2.5rem;
+        /* Pełna szerokość ekranu na PC (obsługa różnych wersji Streamlit) */
+        .block-container,
+        .stMainBlockContainer {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-top: 1.1rem;
+            padding-bottom: 1.5rem;
+            padding-left: 1.75rem;
+            padding-right: 1.75rem;
         }
 
-        /* Baner powitalny centrum logistycznego */
+        /* Kompaktowy baner powitalny na całą szerokość ekranu */
         .hero-box {
             background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0284C7 100%);
             color: #F8FAFC;
-            padding: 1.6rem 1.8rem;
-            border-radius: 16px;
-            margin-bottom: 1.2rem;
+            padding: 1.25rem 1.6rem;
+            border-radius: 14px;
+            margin-bottom: 0.9rem;
             box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
         }
         .hero-badge {
             display: inline-block;
             background: rgba(255, 255, 255, 0.16);
             color: #E0F2FE;
-            padding: 0.25rem 0.7rem;
+            padding: 0.22rem 0.65rem;
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 600;
             letter-spacing: 0.03em;
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.45rem;
         }
         .hero-title {
-            margin: 0 0 0.45rem 0;
-            font-size: 1.85rem;
+            margin: 0 0 0.35rem 0;
+            font-size: 1.7rem;
             line-height: 1.2;
             font-weight: 700;
             color: #FFFFFF;
         }
         .hero-desc {
             margin: 0;
-            font-size: 0.98rem;
-            line-height: 1.5;
+            font-size: 0.95rem;
+            line-height: 1.45;
             color: #E2E8F0;
         }
 
-        /* Siatka atutów firmy (4 kolumny na PC) */
+        /* Siatka atutów firmy (4 kolumny na całą szerokość PC) */
         .atuty-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 0.85rem;
-            margin-bottom: 1.1rem;
+            margin-bottom: 0.85rem;
         }
         .atut-karta {
             background-color: var(--secondary-background-color);
             border: 1px solid rgba(148, 163, 184, 0.28);
             border-radius: 12px;
-            padding: 0.95rem 1rem;
+            padding: 0.85rem 1rem;
         }
         .atut-ikona {
-            font-size: 1.35rem;
-            margin-bottom: 0.3rem;
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
         }
         .atut-wartosc {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 700;
             color: var(--text-color);
-            margin-bottom: 0.2rem;
+            margin-bottom: 0.15rem;
         }
         .atut-opis {
             font-size: 0.82rem;
             line-height: 1.35;
             color: var(--text-color);
-            opacity: 0.8;
+            opacity: 0.82;
         }
 
-        /* Wygodniejsze przyciski na ekranach dotykowych */
+        /* Przyciski o pełnej szerokości kontenera */
         div[data-testid="stFormSubmitButton"] > button {
             width: 100%;
             min-height: 46px;
@@ -89,44 +93,45 @@ def wstrzyknij_style_rwd() -> None:
         }
 
         /* Tablety i węższe okna PC */
-        @media (max-width: 960px) {
+        @media (max-width: 1024px) {
             .atuty-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        /* Smartfony w pionie (w tym proporcje 9:16) */
+        /* Smartfony w pionie (format 9:16) */
         @media (max-width: 640px), (max-aspect-ratio: 10/16) {
-            .block-container {
-                padding-top: 1rem;
-                padding-left: 0.85rem;
-                padding-right: 0.85rem;
-                padding-bottom: 2rem;
+            .block-container,
+            .stMainBlockContainer {
+                padding-top: 0.85rem;
+                padding-left: 0.8rem;
+                padding-right: 0.8rem;
+                padding-bottom: 1.8rem;
             }
             .hero-box {
-                padding: 1.15rem 1.1rem;
-                border-radius: 14px;
+                padding: 1.1rem 1rem;
+                border-radius: 12px;
             }
             .hero-title {
-                font-size: 1.35rem;
+                font-size: 1.32rem;
             }
             .hero-desc {
-                font-size: 0.88rem;
+                font-size: 0.86rem;
             }
             .atuty-grid {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 0.6rem;
+                gap: 0.55rem;
             }
             .atut-karta {
-                padding: 0.75rem 0.8rem;
+                padding: 0.7rem 0.75rem;
             }
             .atut-wartosc {
-                font-size: 1rem;
+                font-size: 0.98rem;
             }
             .atut-opis {
-                font-size: 0.76rem;
+                font-size: 0.75rem;
             }
-            /* Większe pola klikalne pod obsługę kciukiem */
+            /* Zapobiega automatycznemu przybliżaniu ekranu przy wpisywaniu na telefonie */
             input, textarea, select {
                 font-size: 16px !important;
             }
@@ -179,7 +184,6 @@ def pokaz_sekcje_o_centrum() -> None:
         unsafe_allow_html=True,
     )
 
-    # Rozwijane szczegóły – na smartfonie 9:16 nie wydłużają niepotrzebnie górnej części ekranu
     with st.expander("Dlaczego klienci i partnerzy wybierają nasze centrum logistyczne?"):
         st.markdown(
             """
@@ -210,8 +214,6 @@ def svg_na_obraz(tytul: str, podtytul: str, ikona: str, kolor_tla: str) -> str:
     return f"data:image/svg+xml;base64,{zakodowany}"
 
 
-# Słownik podglądów: możesz podmienić dowolną wartość na URL zdjęcia (https://...)
-# lub ścieżkę do pliku w repozytorium (np. "images/laptop.png").
 PODGLADY = {
     "Smartfon Samsung Galaxy S25": {
         "produkt": svg_na_obraz("Smartfon Galaxy S25", "Podgląd produktu", "📱", "#EFF6FF"),
@@ -254,8 +256,6 @@ def pobierz_podglad(nazwa_towaru: str) -> dict[str, str]:
     }
 
 
-# Layout "wide" + ograniczenie max-width w CSS zapewnia wygodny widok na PC
-# i pełne wykorzystanie szerokości ekranu na smartfonach 9:16.
 st.set_page_config(
     page_title="Centrum Logistyczne Elektromarketu",
     page_icon="📦",
@@ -269,13 +269,13 @@ pokaz_sekcje_o_centrum()
 if "towary" not in st.session_state:
     st.session_state["towary"] = generuj_towary(seed=42)
 
-# Na PC: formularz po lewej, wykres po prawej.
-# Na smartfonie 9:16: Streamlit automatycznie układa kolumny pionowo jedna pod drugą.
-kol_formularz, kol_wykres = st.columns([1, 1.45], gap="large")
+# Na PC: 3 kolumny wypełniające całą szerokość ekranu (Formularz | Wykres | Podgląd).
+# Na smartfonach 9:16: Streamlit automatycznie układa kolumny pionowo jedna pod drugą.
+kol_formularz, kol_wykres, kol_podglad = st.columns([1, 1.45, 1.25], gap="large")
 
 with kol_formularz:
     with st.form("formularz_magazynowy", clear_on_submit=True):
-        st.subheader("Nowa operacja magazynowa")
+        st.subheader("Nowa operacja")
         nazwa = st.text_input("Towar", placeholder="np. Laptop Lenovo ThinkPad 14")
         ilosc = st.number_input("Ilość", min_value=1, step=1, value=1)
         operacja = st.radio(
@@ -305,7 +305,7 @@ with kol_formularz:
     niskie_stany = df_aktualny.loc[df_aktualny["liczba"] <= 5]
     if not niskie_stany.empty:
         lista_niskich = ", ".join(niskie_stany["nazwa"].tolist())
-        st.warning(f"Niski stan magazynowy (≤ 5 szt.): {lista_niskich}")
+        st.warning(f"Niski stan (≤ 5 szt.): {lista_niskich}")
 
 with kol_wykres:
     st.subheader("Stan magazynu (wykres)")
@@ -325,40 +325,36 @@ with kol_wykres:
             horizontal=True,
             x_label="Liczba sztuk",
             y_label="Towar",
+            height=360,
         )
 
-st.divider()
-
-# Sekcja ze zdjęciami podglądowymi produktu i opakowania
-st.subheader("Podgląd produktu i opakowania")
-if df_widok.empty:
-    st.info("Wyczyść filtr powyżej, aby zobaczyć podgląd produktów i opakowań.")
-else:
-    kol_wybor, kol_metryka = st.columns([2, 1], gap="medium")
-    with kol_wybor:
+with kol_podglad:
+    st.subheader("Podgląd produktu i opakowania")
+    if df_widok.empty:
+        st.info("Wyczyść filtr, aby zobaczyć podgląd.")
+    else:
         wybrany_towar = st.selectbox(
             "Wybierz towar",
             options=df_widok["nazwa"].tolist(),
         )
-    with kol_metryka:
         stan_wybranego = int(
             df_widok.loc[df_widok["nazwa"] == wybrany_towar, "liczba"].iloc[0]
         )
-        st.metric(label="Aktualny stan", value=f"{stan_wybranego} szt.")
+        st.metric(label="Aktualny stan magazynowy", value=f"{stan_wybranego} szt.")
 
-    podglad = pobierz_podglad(wybrany_towar)
-    kol_produkt, kol_opakowanie = st.columns(2, gap="medium")
+        podglad = pobierz_podglad(wybrany_towar)
+        kol_produkt, kol_opakowanie = st.columns(2, gap="small")
 
-    with kol_produkt:
-        st.image(
-            podglad["produkt"],
-            caption=f"Produkt: {wybrany_towar}",
-            use_container_width=True,
-        )
+        with kol_produkt:
+            st.image(
+                podglad["produkt"],
+                caption="Produkt",
+                use_container_width=True,
+            )
 
-    with kol_opakowanie:
-        st.image(
-            podglad["opakowanie"],
-            caption="Opakowanie logistyczne",
-            use_container_width=True,
-        )
+        with kol_opakowanie:
+            st.image(
+                podglad["opakowanie"],
+                caption="Opakowanie",
+                use_container_width=True,
+            )
